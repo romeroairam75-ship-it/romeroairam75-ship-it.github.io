@@ -46,7 +46,7 @@ h1 span{background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-backgroun
 .st{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
 .st div{background:var(--s1);border:1px solid var(--ln);border-radius:14px;padding:12px 18px;min-width:120px}
 .st b{display:block;font-size:26px;line-height:1.2;color:var(--act)}.st small{color:var(--mu);font-size:13px;font-weight:600}
-.av{justify-self:center;width:min(250px,64vw);aspect-ratio:1;border-radius:30px;display:grid;place-items:center;font-size:clamp(64px,12vw,90px);font-weight:800;color:var(--on);background:linear-gradient(135deg,var(--ac),var(--ac2));box-shadow:var(--sh);transform:rotate(-4deg)}
+div.av{display:grid;place-items:center;font-size:clamp(64px,12vw,90px);font-weight:800;color:var(--on);background:linear-gradient(135deg,var(--ac),var(--ac2))}.av{justify-self:center;width:min(260px,66vw);aspect-ratio:1;object-fit:cover;object-position:center 30%;border-radius:50%;border:5px solid var(--s1);box-shadow:0 0 0 3px var(--ac),var(--sh)}
 section{padding:clamp(52px,8vw,84px) 0}section.alt{background:var(--s2);border-block:1px solid var(--ln)}
 .k{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--act)}
 h2{font-size:clamp(26px,4vw,36px);margin:6px 0 10px;letter-spacing:-.01em}.sub{color:var(--mu);max-width:60ch;margin-bottom:26px}
@@ -60,7 +60,7 @@ h2{font-size:clamp(26px,4vw,36px);margin:6px 0 10px;letter-spacing:-.01em}.sub{c
 .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;margin-bottom:14px;background:var(--s2);border:1px solid var(--ln)}
 .tg{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .t{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--s2);border:1px solid var(--ln);color:var(--act)}
-.c.f{border-color:var(--ac)}.fl{align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--ac);color:var(--on);padding:3px 10px;border-radius:999px;margin-bottom:12px}
+a.c{text-decoration:none;color:inherit}.go{margin-top:16px;font-weight:700;font-size:14px;color:var(--act)}a.c:hover .go{text-decoration:underline}.c.f{border-color:var(--ac)}.fl{align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--ac);color:var(--on);padding:3px 10px;border-radius:999px;margin-bottom:12px}
 .fi{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
 .fi button{padding:8px 16px;border-radius:999px;border:1px solid var(--ln);background:var(--s1);font-weight:700;font-size:14px;color:var(--mu)}
 .fi button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--on)}
@@ -73,19 +73,7 @@ footer{padding:26px 0;text-align:center;color:var(--mu);font-size:13px;border-to
 .rv{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.c,.btn{transition:none}}
 @media(max-width:560px){.logo span{display:none}}
-.av {
-  overflow: hidden;
-  transform: none;
-}
-
-.av img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 50%;
-  border-radius: 30px;
-  display: block;
-} </style>
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a><div id="pg"></div>
@@ -100,15 +88,13 @@ footer{padding:26px 0;text-align:center;color:var(--mu);font-size:13px;border-to
 <p class="role">María José López Romero · Estudiante de 3.er semestre de Ingeniería Mecatrónica</p>
 <p class="lead">Integro electrónica, programación y automatización para convertir ideas en soluciones funcionales, desde circuitos y PLC hasta software en Python.</p>
 <div class="cta"><a class="btn p" href="#proyectos">Ver proyectos</a><a class="btn g" href="#contacto">Contáctame</a></div>
-<div class="st"><div><b>8</b><small>Proyectos</small></div><div><b>3</b><small>Áreas de trabajo</small></div><div><b>UMAD</b><small>Puebla, México</small></div></div>
-<div class="av">
- <img src="perfil.jpeg" alt="María José López Romero">
-</div>
+<div class="st"><div><b>7</b><small>Proyectos</small></div><div><b>3</b><small>Áreas de trabajo</small></div><div><b>UMAD</b><small>Puebla, México</small></div></div>
+</div><img class="av" src="perfil.jpeg" onerror="var n=['perfil.jpg','foto.jpeg'],i=+(this.dataset.i||0);if(i<n.length){this.dataset.i=i+1;this.src=n[i]}else{this.outerHTML='<div class=&quot;av&quot; aria-hidden=&quot;true&quot;>MJ</div>'}" alt="Foto de María José López Romero" width="600" height="600"></div></section>
 
 <section id="sobre-mi"><div class="w ab rv"><div>
 <div class="k">Sobre mí</div><h2>Del circuito al código</h2>
 <p>Soy estudiante de tercer semestre de Ingeniería Mecatrónica y me interesa unir electrónica, programación y diseño para resolver problemas reales con tecnología.</p>
-<p>He trabajado con Arduino, Python, PLC y HMI, simulación, diseño de PCB y planos eléctricos. Busco seguir creciendo con proyectos cada vez más completos.</p></div>
+<p>He trabajado con Arduino, Python, PLC y HMI, simulación y diseño de PCB. Busco seguir creciendo con proyectos cada vez más completos.</p></div>
 <div class="fa"><div><small>Carrera</small><strong>Ingeniería Mecatrónica · 3.er semestre</strong></div><div><small>Universidad</small><strong>Universidad Madero (UMAD)</strong></div><div><small>Ubicación</small><strong>Puebla, México</strong></div></div></div></section>
 
 <section class="alt" id="proyectos"><div class="w rv">
@@ -120,7 +106,7 @@ footer{padding:26px 0;text-align:center;color:var(--mu);font-size:13px;border-to
 <div class="gr">
 <article class="c"><div class="ic" aria-hidden="true">💻</div><h3>Programación</h3><p>Algoritmos, análisis de datos y control de sistemas.</p><div class="tg"><span class="t">Python</span><span class="t">Arduino</span></div></article>
 <article class="c"><div class="ic" aria-hidden="true">⚡</div><h3>Electrónica</h3><p>Circuitos, sensores, control de motores y de potencia.</p><div class="tg"><span class="t">Transistores</span><span class="t">TRIAC</span><span class="t">Sensores</span><span class="t">PCB</span></div></article>
-<article class="c"><div class="ic" aria-hidden="true">🏭</div><h3>Automatización</h3><p>Sistemas con PLC, HMI y contactores, con diseño de planos.</p><div class="tg"><span class="t">PLC</span><span class="t">HMI</span><span class="t">AutoCAD Electrical</span><span class="t">EPLAN</span></div></article>
+<article class="c"><div class="ic" aria-hidden="true">🏭</div><h3>Automatización</h3><p>Sistemas con PLC y HMI para controlar procesos.</p><div class="tg"><span class="t">PLC</span><span class="t">HMI</span><span class="t">Arduino</span></div></article>
 <article class="c"><div class="ic" aria-hidden="true">🧪</div><h3>Simulación y 3D</h3><p>Validación de diseños y modelado tridimensional.</p><div class="tg"><span class="t">Proteus</span><span class="t">Tinkercad</span><span class="t">FluidSIM</span><span class="t">Diseño 3D</span></div></article>
 </div></div></section>
 
@@ -137,31 +123,20 @@ footer{padding:26px 0;text-align:center;color:var(--mu);font-size:13px;border-to
 <button id="up" aria-label="Volver arriba">↑</button>
 <script>
 (function(){
+var GH="https://github.com/romeroairam75-ship-it",R=GH+"/analisis-datos-python",T=R+"/tree/main/";
 var P=[
-{c:"Automatización",i:"📊",f:1,t:"Registro de temperatura con PLC y HMI",d:"Registro e historial de temperatura mediante PLC y HMI.",g:["PLC","HMI","Automatización"],u:"https://github.com/romeroairam75-ship-it/analisis-datos-python/tree/main/Automatizacion-PLC-HMI"},
-{c:"Electrónica",i:"💡",t:"Dimmer con TRIAC",d:"Regulador de intensidad luminosa mediante TRIAC y circuito de control.",g:["TRIAC","DIAC","PCB"],u:"https://github.com/romeroairam75-ship-it/analisis-datos-python/tree/main/Dimmer-TRIAC"},
-{c:"Software",i:"🧟",t:"Apocalipsis 3D: Supervivencia Zombie",d:"Videojuego FPS 3D desarrollado en Python con Ursina.",g:["Python","Ursina","Panda3D"],u:"https://github.com/romeroairam75-ship-it/analisis-datos-python/tree/main/Videojuego-Python"},
-{c:"Electrónica",i:"🔥",t:"Detección de incendios",d:"Prototipo de detección y respuesta ante incendios con Arduino y sensores.",g:["Arduino","Sensores","Servomotores"],u:"https://github.com/romeroairam75-ship-it/analisis-datos-python/tree/main/Deteccion-Incendios"},
-{c:"Electrónica",i:"🌡️",t:"Medición con termopar",d:"Sistema de medición de temperatura con termopar tipo K, Arduino y LCD.",g:["Arduino","Termopar tipo K","LCD 16×2"],u:"https://github.com/romeroairam75-ship-it/analisis-datos-python/tree/main/Medicion-Termopar"},
-{c:"Electrónica",i:"⚙️",t:"Puente H",d:"Circuito para controlar el sentido de giro de un motor mediante transistores y Arduino.",g:["TIP41C","Arduino","Control de motores"],u:"https://github.com/romeroairam75-ship-it/analisis-datos-python/tree/main/Puente-H"},
-{c:"Software",i:"📈",t:"Análisis de datos con Python",d:"Procesamiento de datos CSV, regresión polinomial y cálculo de derivadas.",g:["Python","Pandas","NumPy","Matplotlib"],u:"https://github.com/romeroairam75-ship-it/analisis-datos-python"}
-];
+{c:"Automatización",i:"🏭",f:1,u:T+"Automatizacion-PLC-HMI",t:"Automatización con PLC y HMI",d:"Ejercicios de automatización con PLC y HMI: arranque y paro, puente de escalera y control de un cilindro neumático.",g:["PLC","HMI","Neumática"]},
+{c:"Electrónica",i:"💡",u:T+"Dimmer-TRIAC",t:"Dimmer con TRIAC",d:"Regulador de intensidad para un foco de 127 V/60 W con TRIAC BTA08 y DIAC DB3, con análisis de señales y PCB de una cara.",g:["TRIAC","DIAC","PCB"]},
+{c:"Software",i:"🧟",u:T+"Videojuego-Python",t:"Apocalipsis: Zombie Survival",d:"Videojuego FPS 3D en Python con Ursina: escenario, oleadas de zombies, salud, munición, disparos y pantalla de derrota.",g:["Python","Ursina"]},
+{c:"Automatización",i:"🔥",u:T+"Deteccion-Incendios",t:"Detección de incendios",d:"Sistema con sensor infrarrojo, Arduino y servomotores para detectar condiciones de incendio.",g:["Arduino","Infrarrojo","Servomotores"]},
+{c:"Electrónica",i:"🌡️",u:T+"Medicion-Termopar",t:"Medición con termopar",d:"Instrumentación y medición de temperatura mediante un sensor termopar.",g:["Instrumentación","Termopar"]},
+{c:"Electrónica",i:"⚙️",u:T+"Puente-H",t:"Puente H",d:"Control del sentido de giro de un motor mediante transistores y programación en Arduino.",g:["Transistores","Arduino"]},
+{c:"Software",i:"📈",u:R,t:"Análisis de datos con Python",d:"Procesamiento de datos CSV, regresión polinomial, coeficiente R² y cálculo de derivadas.",g:["Python","Regresión","CSV"]}];
 var pj=document.getElementById("pj"),fi=document.querySelector(".fi"),cats=["Todos","Automatización","Electrónica","Software"];
-var b=document.createElement("button");b.textContent=c;b.onclick=function(){show(c)};fi.appendChild(b)});show("Todos");
-function show(c){
-  pj.innerHTML=P.filter(function(p){
-    return c==="Todos"||p.c===c;
-  }).map(function(p){
-    return '<article class="'+(p.f?'f':'')+'">'+
-    (p.f?'<span class="fl">Destacado</span>':'')+
-    '<div class="ic" aria-hidden="true">'+p.i+'</div>'+
-    '<h3>'+p.t+'</h3>'+
-    '<p>'+p.d+'</p>'+
-    '<div class="tg">'+p.g.map(function(t){return '<span class="t">'+t+'</span>';}).join("")+'</div>'+
-    '<a class="btn g" href="'+p.u+'" target="_blank" rel="noopener noreferrer">Ver proyecto ↗</a>'+
-    '</article>';
-  }).join("");
-}var b=document.createElement("button");b.textContent=c;b.onclick=function(){show(c)};fi.appendChild(b)});show("Todos");
+function show(c){pj.innerHTML=P.filter(function(p){return c==="Todos"||p.c===c}).map(function(p){
+return '<a class="c'+(p.f?' f':'')+'" href="'+p.u+'" target="_blank" rel="noopener noreferrer">'+(p.f?'<span class="fl">Destacado</span>':'')+'<div class="ic" aria-hidden="true">'+p.i+'</div><h3>'+p.t+'</h3><p>'+p.d+'</p><div class="tg">'+p.g.map(function(x){return '<span class="t">'+x+'</span>'}).join("")+'</div><span class="go">Ver proyecto →</span></a>'}).join("");
+fi.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b.textContent===c)})}
+cats.forEach(function(c){var b=document.createElement("button");b.textContent=c;b.onclick=function(){show(c)};fi.appendChild(b)});show("Todos");
 var r=document.documentElement,th=document.getElementById("th");
 try{var s=localStorage.getItem("th");if(s)r.setAttribute("data-theme",s)}catch(e){}
 th.onclick=function(){var d=r.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"),n=d==="dark"?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("th",n)}catch(e){}};
