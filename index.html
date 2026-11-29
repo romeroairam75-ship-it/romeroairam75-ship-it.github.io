@@ -138,19 +138,30 @@ footer{padding:26px 0;text-align:center;color:var(--mu);font-size:13px;border-to
 <script>
 (function(){
 var P=[
-{c:"Automatización",i:"📊",f:1,t:"Registro de temperatura con PLC y HMI",d:"Registro histórico de temperatura: termopar, acondicionador de señal, entrada analógica del PLC y HMI con temperatura actual, gráfica, alarmas y valores máximo y mínimo.",g:["PLC","HMI","Termopar"]},
-{c:"Automatización",i:"📦",f:1,t:"Diseño eléctrico de una emplayadora",d:"Proyecto en equipo con diseño eléctrico y electrónico de una emplayadora: planos en AutoCAD Electrical/EPLAN y control con Arduino, sensor y contactor.",g:["EPLAN","Arduino","Contactor"]},
-{c:"Electrónica",i:"💡",t:"Dimmer con TRIAC",d:"Regulador de intensidad para un foco de 127 V/60 W con TRIAC BTA08 y DIAC DB3, con análisis de señales y PCB de una cara.",g:["TRIAC","DIAC","PCB"]},
-{c:"Software",i:"🧟",t:"Apocalipsis: Zombie Survival",d:"Videojuego FPS 3D en Python con Ursina: escenario, oleadas de zombies, salud, munición, disparos y pantalla de derrota.",g:["Python","Ursina"]},
-{c:"Automatización",i:"🔥",t:"Detección de incendios",d:"Sistema con sensor infrarrojo, Arduino y servomotores para detectar condiciones de incendio.",g:["Arduino","Infrarrojo","Servomotores"]},
-{c:"Electrónica",i:"🌡️",t:"Medición con termopar",d:"Instrumentación y medición de temperatura mediante un sensor termopar.",g:["Instrumentación","Termopar"]},
-{c:"Electrónica",i:"⚙️",t:"Puente H",d:"Control del sentido de giro de un motor mediante transistores y programación en Arduino.",g:["Transistores","Arduino"]},
-{c:"Software",i:"📈",t:"Análisis de datos con Python",d:"Procesamiento de datos CSV, regresión polinomial, coeficiente R² y cálculo de derivadas.",g:["Python","Regresión","CSV"]}];
+{c:"Automatización",i:"📊",f:1,t:"Registro de temperatura con PLC y HMI",d:"Registro e historial de temperatura mediante PLC y HMI.",g:["PLC","HMI","Automatización"],u:"https://github.com/romeroairam75-ship-it/analisis-datos-python/tree/main/Automatizacion-PLC-HMI"},
+{c:"Electrónica",i:"💡",t:"Dimmer con TRIAC",d:"Regulador de intensidad luminosa mediante TRIAC y circuito de control.",g:["TRIAC","DIAC","PCB"],u:"https://github.com/romeroairam75-ship-it/analisis-datos-python/tree/main/Dimmer-TRIAC"},
+{c:"Software",i:"🧟",t:"Apocalipsis 3D: Supervivencia Zombie",d:"Videojuego FPS 3D desarrollado en Python con Ursina.",g:["Python","Ursina","Panda3D"],u:"https://github.com/romeroairam75-ship-it/analisis-datos-python/tree/main/Videojuego-Python"},
+{c:"Electrónica",i:"🔥",t:"Detección de incendios",d:"Prototipo de detección y respuesta ante incendios con Arduino y sensores.",g:["Arduino","Sensores","Servomotores"],u:"https://github.com/romeroairam75-ship-it/analisis-datos-python/tree/main/Deteccion-Incendios"},
+{c:"Electrónica",i:"🌡️",t:"Medición con termopar",d:"Sistema de medición de temperatura con termopar tipo K, Arduino y LCD.",g:["Arduino","Termopar tipo K","LCD 16×2"],u:"https://github.com/romeroairam75-ship-it/analisis-datos-python/tree/main/Medicion-Termopar"},
+{c:"Electrónica",i:"⚙️",t:"Puente H",d:"Circuito para controlar el sentido de giro de un motor mediante transistores y Arduino.",g:["TIP41C","Arduino","Control de motores"],u:"https://github.com/romeroairam75-ship-it/analisis-datos-python/tree/main/Puente-H"},
+{c:"Software",i:"📈",t:"Análisis de datos con Python",d:"Procesamiento de datos CSV, regresión polinomial y cálculo de derivadas.",g:["Python","Pandas","NumPy","Matplotlib"],u:"https://github.com/romeroairam75-ship-it/analisis-datos-python"}
+];
 var pj=document.getElementById("pj"),fi=document.querySelector(".fi"),cats=["Todos","Automatización","Electrónica","Software"];
-function show(c){pj.innerHTML=P.filter(function(p){return c==="Todos"||p.c===c}).map(function(p){
-return '<article class="c'+(p.f?' f':'')+'">'+(p.f?'<span class="fl">Destacado</span>':'')+'<div class="ic" aria-hidden="true">'+p.i+'</div><h3>'+p.t+'</h3><p>'+p.d+'</p><div class="tg">'+p.g.map(function(x){return '<span class="t">'+x+'</span>'}).join("")+'</div></article>'}).join("");
-fi.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b.textContent===c)})}
-cats.forEach(function(c){var b=document.createElement("button");b.textContent=c;b.onclick=function(){show(c)};fi.appendChild(b)});show("Todos");
+var b=document.createElement("button");b.textContent=c;b.onclick=function(){show(c)};fi.appendChild(b)});show("Todos");
+function show(c){
+  pj.innerHTML=P.filter(function(p){
+    return c==="Todos"||p.c===c;
+  }).map(function(p){
+    return '<article class="'+(p.f?'f':'')+'">'+
+    (p.f?'<span class="fl">Destacado</span>':'')+
+    '<div class="ic" aria-hidden="true">'+p.i+'</div>'+
+    '<h3>'+p.t+'</h3>'+
+    '<p>'+p.d+'</p>'+
+    '<div class="tg">'+p.g.map(function(t){return '<span class="t">'+t+'</span>';}).join("")+'</div>'+
+    '<a class="btn g" href="'+p.u+'" target="_blank" rel="noopener noreferrer">Ver proyecto ↗</a>'+
+    '</article>';
+  }).join("");
+}var b=document.createElement("button");b.textContent=c;b.onclick=function(){show(c)};fi.appendChild(b)});show("Todos");
 var r=document.documentElement,th=document.getElementById("th");
 try{var s=localStorage.getItem("th");if(s)r.setAttribute("data-theme",s)}catch(e){}
 th.onclick=function(){var d=r.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"),n=d==="dark"?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("th",n)}catch(e){}};
